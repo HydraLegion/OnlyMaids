@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Outer Circle -->
+  <circle cx="50" cy="50" r="46" fill="#38bdf8" />
+  <!-- Inner Ring -->
+  <circle cx="50" cy="50" r="40" fill="none" stroke="#ffffff" stroke-width="3" />
+  
+  <!-- Handle -->
+  <line x1="25" y1="75" x2="48" y2="52" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+  <!-- Collar -->
+  <path d="M43.5 56.5 L49.5 50.5" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+  
+  <!-- Feathers -->
+  <path d="M48 52
+           C 43,48 35,46 30,38
+           C 25,30 35,22 43,30
+           C 42,20 52,14 60,20
+           C 68,26 62,35 58,40
+           C 68,34 76,38 72,46
+           C 68,54 58,54 48,52 Z" fill="#ffffff" />
+           
+  <!-- Shadow/Accents separating feathers -->
+  <path d="M43 30 C 45 38, 48 44, 48 52" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M60 20 C 58 32, 54 42, 48 52" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M58 40 C 55 45, 52 48, 48 52" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" fill="none" />
+</svg>

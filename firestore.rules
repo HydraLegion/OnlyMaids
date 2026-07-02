@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Helper: Is the request from an authenticated admin? ───
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    // ─── Profiles Collection ───
+    match /profiles/{profileId} {
+
+      // Public can READ only approved profiles
+      allow read: if resource.data.status == "approved";
+
+      // Admin can read ALL profiles (for dashboard)
+      allow read: if isAdmin();
+
+      // Anyone can CREATE a new profile (registration form)
+      allow create: if
+        request.resource.data.name is string &&
+        request.resource.data.name.size() > 0 &&
+        request.resource.data.phone is string &&
+        request.resource.data.status == "pending" &&
+        request.resource.data.isVerified == false;
+
+      // Admin can UPDATE any fields (approve/suspend/verify)
+      allow update: if isAdmin();
+
+      // Public can UPDATE only the rating summary fields (after a review is submitted)
+      allow update: if
+        !isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["averageRating", "totalReviews"]);
+
+      // Only admin can DELETE profiles
+      allow delete: if isAdmin();
+
+      // ─── Reviews Subcollection ───
+      match /reviews/{reviewId} {
+        // Anyone can read reviews of any profile
+        allow read: if true;
+
+        // Anyone can submit a review (basic field validation)
+        allow create: if
+          request.resource.data.clientName is string &&
+          request.resource.data.clientName.size() > 0 &&
+          request.resource.data.rating is number &&
+          request.resource.data.rating >= 1 &&
+          request.resource.data.rating <= 5 &&
+          request.resource.data.comment is string &&
+          request.resource.data.comment.size() > 0;
+
+        // Only admin can edit or delete reviews
+        allow update, delete: if isAdmin();
+      }
+    }
+  }
+}

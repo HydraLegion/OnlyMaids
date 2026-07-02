@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 100" width="350" height="100">
+  <!-- Feather Duster Icon (acts as the 'o' in only) -->
+  <g transform="translate(0, 0)">
+    <!-- Outer Circle -->
+    <circle cx="50" cy="50" r="38" fill="#38bdf8" />
+    <!-- Inner Ring -->
+    <circle cx="50" cy="50" r="33" fill="none" stroke="#ffffff" stroke-width="2.5" />
+    
+    <!-- Handle -->
+    <line x1="28" y1="72" x2="48" y2="52" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Collar -->
+    <path d="M43.5 56.5 L49.5 50.5" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" />
+    
+    <!-- Feathers -->
+    <path d="M48 52
+             C 43,48 35,46 30,38
+             C 25,30 35,22 43,30
+             C 42,20 52,14 60,20
+             C 68,26 62,35 58,40
+             C 68,34 76,38 72,46
+             C 68,54 58,54 48,52 Z" fill="#ffffff" />
+             
+    <!-- Shadow/Accents separating feathers -->
+    <path d="M43 30 C 45 38, 48 44, 48 52" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" fill="none" />
+    <path d="M60 20 C 58 32, 54 42, 48 52" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" fill="none" />
+    <path d="M58 40 C 55 45, 52 48, 48 52" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- "nly" text in black -->
+  <text x="96" y="65" font-family="'Outfit', system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" fill="#000000">nly</text>
+  
+  <!-- Script loop over "nly" -->
+  <path d="M152,58 C135,30 90,30 90,48 C90,62 125,60 152,58" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+  
+  <!-- "Maids" text in cursive sky blue -->
+  <text x="145" y="67" font-family="'Alex Brush', cursive" font-size="52" fill="#38bdf8">Maids</text>
+</svg>
